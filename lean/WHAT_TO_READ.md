@@ -1,56 +1,71 @@
-# What to Read — Proof Guide
+# How to read the arithmetic rigidity theorem
 
-This guide explains what `lean/` proves, how its Lean statements relate to the frozen `v0.51`
-manuscript (*Effective Quantitative Oort–Torelli, Hyperelliptic, and Prym Unlikely Intersections*,
-Dave Goel, December 10, 2026, 26 pp.), and how the release is verified.
+Start with `Siegel.primitive_similitude` in [Rigidity.lean](Siegel/Rigidity.lean).
+This is the only theorem selected for comparison. It formalizes the matrix
+argument in the proof of Lemma 3.1(2) of the [paper](https://doi.org/10.5281/zenodo.25082539).
 
-## 1. Standalone Compared Theorems (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+## Which matrices does the theorem cover?
 
-All `9` declarations in `comparator.json` belong to namespace `Siegel`, are **100% unconditional**
-(zero external hypotheses), are checked with exact definition matching (`"definition_names": []`),
-and depend strictly on Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`):
+Let J be the standard alternating matrix with block rows (0,I) and (−I,0)
+in dimension 2g. Take an integral matrix A of that size and a positive
+integer m satisfying AᵀJA = mJ. Assume that no prime divides all entries of A.
 
-1. **`Siegel.cartan_stripping`** (**Proposition 2.2(1), Lemma 3.2(1)**): from `A^3 = -A` and
-   positive definiteness of `-(K * (1 + 2 • A^2))`, proves `K.det ≠ 0`, involution `(1 + 2 A^2)^2 = 1`,
-   eigenspace signs, and vanishing of `A` on any `A`-invariant subspace where `K` is nonpositive.
-2. **`Siegel.symplectic_cartan`** (**Lemma 3.1(1), eq. (3.2)**): for every genus `g`, proves
-   `J₀ = -(1/2) J` is Hamiltonian, `J₀^2 = -(1/4) I`, cubic adjoint, Cartan involution `-Xᵀ`, and
-   strict positivity of the trace pairing on nonzero Hamiltonian matrices.
-3. **`Siegel.rank_one_lattice`** (**Lemma 3.1(1), eq. (3.1), Lemma 4.2(1)**): for every genus `g`,
-   proves integral rank-one generators `v vᵀ J` span `sp_{2g}(ℤ)` over `ℤ`.
-4. **`Siegel.level_transvections`** (**Lemma 4.2(1)**): proves every rank-one generator `X` is
-   Hamiltonian with `X^2 = 0` and `T = I + 3 X` is a unipotent integral symplectic transvection.
-5. **`Siegel.primitive_similitude`** & **`Siegel.level_three_kernel`** (**Lemma 3.1(2)**): proves
-   any primitive positive integral similitude preserving `sp_{2g}(ℤ)` has multiplier `1` and unit
-   determinant, and the mod-3 symplectic adjoint kernel is `{±I}`.
-6. **`Siegel.resultant_lattice`** & **`Siegel.isotypic_lattice`** (**Lemma 3.2(1),(3), eq. (3.8)**):
-   constructs complementary scaled integral projectors from a nonzero polynomial resultant and
-   bounds kernel/isotypic lattice indices by `|Res(f, h)|^n` and `lcm(d_i)^n`.
-7. **`Siegel.hodge_generic_optimality`** (**Lemma 4.3(4)(a)–(b)**): in any dimension-strict
-   inclusion poset with closure operator `C` (`C v = ⊤`), proves maximal closed special loci are
-   optimal of defect `0` and atypical loci admit proper optimal covers of no larger defect.
+A matrix X is Hamiltonian if XᵀJ + JX = 0. For every integral Hamiltonian
+matrix X assume that there is an integral matrix Y with
 
-## 2. Supporting Unconditional Modules (`Siegel/`, `18` Additional Audited Theorems)
+    A X (−J Aᵀ J) = m Y.
 
-All `11` zero-sorry proof modules (`Siegel.lean`, `9` `Siegel/*` submodules, `RegistrySolution.lean`,
-`13` `.lean` files total, `27/27` public theorems) build strictly on `[propext, Classical.choice, Quot.sound]`:
-- `Basic.lean`, `Lattice.lean`, `Basis.lean` (`integral_rank`, `structure_constant_bound`,
-  `bounded_bracket_expansion`), `Cartan.lean`, `Normalizer.lean` (`negative_lift_not_unipotent`,
-  `integrality_by_transvections`), `Rigidity.lean`, `Splitting.lean`, `Isotypic.lean`
-  (`resultant_family_index`), and `Optimal.lean`.
+Since (−J Aᵀ J) A = mI, this says that conjugation by A sends X to an
+integral matrix. Lean uses the displayed equality to work entirely over
+the integers. It concludes that **m = 1**, AᵀJA = J and det A is a unit
+in ℤ. The theorem does not assume that conjugation is onto the lattice.
 
-## 3. Not Formalized
+## Why does primitivity matter?
 
-Recorded honestly in `CLAIM_MAP.tsv`: global **Theorems 1.1–1.3** (conditional in the paper on
-**Theorem 2.1**), **Proposition 2.2** general reductivity, **Proposition 2.3** subgroup descent,
-Siegel-to-Shimura model identifications, geometric degree estimates and Hodge-genericity of the
-Torelli/hyperelliptic/Prym loci, full automorphism-group classification, and Cramér
-endomorphism-order bounds.
+Test the hypothesis on X = vvᵀJ, taking v to be each coordinate vector.
+Multiplying the resulting equality by −J gives a matrix whose diagonal
+entries are the squares of the entries in one column of A. Thus m divides
+every squared entry. Any prime dividing m would divide every entry of A,
+contrary to primitivity. Positivity gives m = 1, and the displayed left
+inverse identity gives a unit determinant.
 
-## 4. Verification
+For example, in positive genus A = 2I has multiplier 4 and conjugation fixes
+every matrix. It fails precisely the primitivity condition.
 
-Run `bash scripts/check.sh` to verify frozen statement hashes, zero forbidden keywords, full build,
-and all `27` named axiom reports in `PrintAxioms.lean`. Run `bash scripts/kernel_replay.sh` for
-six-checker kernel export replay, and `lake comparator --config=comparator.json` for standalone
-statement comparison of all `9` headline targets.
+## The other 26 library results
+
+- `Basic`, `Lattice`, `Basis` and `Cartan` treat rank-one generators, an
+  integral basis, bracket bounds and signs of quadratic forms.
+- `Normalizer` and `Rigidity` also treat level-three transvections and the
+  kernel of the symplectic adjoint action modulo three.
+- `Splitting` and `Isotypic` bound lattice indices using resultants or
+  denominators for rational maps.
+- `Optimal` works in a partially ordered set with a strictly increasing
+  dimension function and a closure operator.
+
+See the [claim map](CLAIM_MAP.tsv) for all 27 results. The matrix theorem
+starts after the paper has obtained a primitive integral lift and a positive
+multiplier. Full automorphism classification, geometric degree estimates,
+Hodge-genericity of the named loci and Theorems 1.1–1.3 remain outside Lean.
+
+## Verification
+
+Run `bash scripts/check.sh` in the Lean project to check the frozen hashes,
+build the code and audit the 27 named axiom reports. With Comparator installed,
+run `lake comparator --config=comparator.json` for the selected statement.
+The proof files use only the standard axioms `propext`, `Classical.choice` and
+`Quot.sound`. The single placeholder in `RegistryChallenge.lean`
+marks the statement for comparison.
+
+The library and standalone solution match the cold build at `e884bc94`.
+The updated command passed with zero errors and some warnings. The new
+comparison selects only `Siegel.primitive_similitude`.
+Comparator accepted the selected result in standard, external NanoDa 0.4.32 and
+paranoid modes.
+
+The library replay produced 24,160 export records. All seven export checker
+runs passed. The script `bash scripts/kernel_replay.sh` runs Lean in default
+and paranoid modes, lean4lean, bundled NanoDa, con-leche and con-ron.
+Standalone NanoDa 0.4.32 checked the same export separately. The two NanoDa
+runs use the same implementation. Both reported a diagnostic while printing
+axioms and no typechecking errors.

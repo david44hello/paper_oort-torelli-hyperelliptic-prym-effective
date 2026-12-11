@@ -1,38 +1,13 @@
 version: v0.4
 project:
   name: >-
-    Symplectic Lie Lattice, Cartan Stripping, Level-3 Adjoint Rigidity, Resultant Isotypic Index,
-    and Hodge-Generic Optimality for Siegel Unlikely Intersections
+    Arithmetic rigidity of primitive integral symplectic similitudes
   description: >-
-    A 100% unconditional Lean 4.35.0 formalization of twenty-seven theorems across eleven
-    zero-sorry proof modules (lean/Siegel.lean, 9 submodules under lean/Siegel/, and
-    lean/RegistrySolution.lean; 13 .lean files total) from "Effective Quantitative Oort-Torelli,
-    Hyperelliptic, and Prym Unlikely Intersections" (Dave Goel, v0.51, 26 pp.). The standalone
-    Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 111 lines, 9 deliberate
-    statement-side sorry placeholders) compares nine 100% unconditional algebraic, arithmetic, and
-    order-theoretic theorems with exact definition matching strictly on Lean's three standard
-    axioms (propext, Classical.choice, Quot.sound): (1) Proposition 2.2(1) / Lemma 3.2(1) Cartan
-    eigenspace signs and vanishing of the adjoint on invariant compact subspaces
-    (cartan_stripping); (2) Lemma 3.1(1) standard symplectic base point, cubic adjoint, negative-
-    transpose Cartan involution, and positive trace form for every genus (symplectic_cartan);
-    (3) Lemma 3.1(1) / Lemma 4.2(1) integral spanning of the symplectic Lie lattice by rank-one
-    Hamiltonian matrices in every genus (rank_one_lattice); (4) Lemma 4.2(1) square-zero rank-one
-    generators and integral level-3 symplectic transvections (level_transvections); (5)-(6) Lemma
-    3.1(2) primitive positive integral similitude rigidity forcing multiplier 1 and unit
-    determinant, and exact scalar-sign kernel {+/-I} of the mod-3 symplectic adjoint
-    (primitive_similitude, level_three_kernel); (7)-(8) Lemma 3.2(1),(3) complementary scaled
-    integral projectors and kernel-lattice index divisibility by |Res(f, h)|^n and lcm(d_i)^n
-    (resultant_lattice, isotypic_lattice); and (9) Lemma 4.3(4) maximal-special defect-zero
-    optimality and proper optimal covers for atypical loci in Hodge-generic ambient loci
-    (hodge_generic_optimality). Eighteen supporting unconditional theorems in lean/Siegel/
-    establish the integral basis rank g(2g+1) and structure-constant bound <= 2, negative-lift
-    non-unipotency, transvection integrality extension, and arbitrary-factor cross-resultant
-    family index divisibility (integral_rank, bounded_bracket_expansion, negative_lift_not_unipotent,
-    integrality_by_transvections, resultant_family_index, and algebraic helpers). Global geometric
-    Theorems 1.1-1.3 (which depend in the paper on Theorem 2.1), Proposition 2.2 general reductivity
-    and orbit classification, Proposition 2.3 subgroup descent, Siegel-to-Shimura model
-    identifications, geometric degree estimates for Torelli/hyperelliptic/Prym loci, Hodge-
-    genericity of those loci, and Cramér endomorphism-order bounds are NOT formalized in Lean.
+    Let J be the standard alternating form in dimension 2g. Let A be an integral matrix with no
+    prime dividing all its entries and A^T J A = m J for a positive integer m. If conjugation by
+    A sends every integral Hamiltonian matrix to an integral matrix, then m = 1, A preserves J
+    and det A is a unit in Z. This is the arithmetic step in the proof of Lemma 3.1(2) in the
+    v0.51 paper.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -149,20 +124,12 @@ sources:
 status:
   completeness: partial
   scope: >-
-    Compares nine 100% unconditional algebraic, arithmetic, and order-theoretic theorems in
-    lean/RegistryChallenge.lean (111 lines, 9 deliberate statement-side sorry placeholders) and
-    lean/RegistrySolution.lean spanning Proposition 2.2(1) / Lemma 3.2(1) (cartan_stripping),
-    Lemma 3.1(1)-(2) (symplectic_cartan, rank_one_lattice, primitive_similitude,
-    level_three_kernel), Lemma 3.2(1),(3) (resultant_lattice, isotypic_lattice), Lemma 4.2(1)
-    (level_transvections), and Lemma 4.3(4) (hodge_generic_optimality), supported by 18 additional
-    unconditional theorems across 9 submodules under lean/Siegel/ plus root lean/Siegel.lean and
-    lean/RegistrySolution.lean (11 zero-sorry proof modules across 13 .lean files, 27 public
-    theorems total; zero external hypotheses, zero errors, zero sorry in proof modules, zero custom
-    Lean axioms, zero native_decide). Does NOT formalize global Theorems 1.1-1.3 (conditional in
-    the paper on Theorem 2.1), Proposition 2.2 general reductivity and orbit classification,
-    Proposition 2.3 subgroup descent, Siegel-to-Shimura model identifications, geometric degree
-    bounds or Hodge-genericity of Torelli/hyperelliptic/Prym loci, full automorphism-group
-    classification, or Cramér endomorphism-order bounds.
+    The only compared theorem is Siegel.primitive_similitude. RegistryChallenge.lean contains
+    one deliberate statement placeholder. The proof library and RegistrySolution.lean use no
+    placeholders or additional axioms. The other 26 of the 27 library results include the
+    integral symplectic lattice, Cartan identities, level-three transvections, resultant and
+    lattice index bounds, and optimality in a partially ordered set. The comparison does not
+    classify automorphisms or prove global Theorems 1.1–1.3.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -173,121 +140,43 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
-      library (lean/Siegel/) and standalone challenge and solution statements; a Google Gemini
-      coordinating session integrated the pure Apache-2.0 unconditional release branch, claim map,
-      audit scripts, and metadata; and an independent verifier session (separate run, zero code
-      authored) audited statements against the frozen v0.51 manuscript and independently verifies
-      the cold build, kernel axiom reports, kernel replay, and comparator checks.
+      Under the author's direction, OpenAI Codex wrote the Lean 4.35.0 proofs and initial
+      comparison files. Google Gemini integrated the library, verification scripts and metadata.
+      OpenAI Codex later selected the single statement and revised the documentation. Separate
+      Google Gemini and OpenAI Codex sessions performed the statement and evidence checks. The
+      same model families participated in production and checking, with the independent checks
+      performed outside the authoring sessions.
 fidelity:
   divergences: >-
-    (1) Partial and strictly unconditional scope: this release branch formalizes only the 27
-    unconditional symplectic-lattice, Cartan-stripping, level-3 rigidity, resultant/isotypic
-    lattice-index, and order-theoretic optimality results in Proposition 2.2(1), Lemmas 3.1-3.2,
-    Lemma 4.2(1), and Lemma 4.3(4). Global Theorems 1.1-1.3 (which depend in the paper on Theorem
-    2.1), Proposition 2.2 general reductivity, Proposition 2.3 subgroup descent, geometric degree
-    estimates and Hodge-genericity for Torelli/hyperelliptic/Prym loci, and Cramér endomorphism-
-    order bounds are NOT formalized in Lean.
-    (2) Abstract poset optimality: hodge_generic_optimality formalizes Lemma 4.3(4)(a)-(b) cleanly
-    for any partial order with strict-monotone dimension and a closure operator C, isolating the
-    order-theoretic core from the geometric verification of Hodge-genericity.
-    (3) Symmetric-entry integral basis: Siegel/Basis.lean indexes the integral basis of sp_{2g}(Z)
-    by unordered pairs via independent entries of -X*J (rank g(2g+1) and bracket coefficients in
-    [-2, 2]), matching the paper's signed block basis up to sign/ordering.
+    Lean starts with the primitive integral matrix and the positive multiplier. It expresses
+    integrality of conjugation by clearing m, then tests rank-one Hamiltonian matrices. The
+    library does not construct the lift from a Lie automorphism, deduce positivity from
+    preservation of a domain, establish geometric identifications, or prove the degree or
+    intersection bounds for Torelli, hyperelliptic or Prym loci.
 review:
   status: agent-reviewed
   reviewers:
   - Google Gemini
+  - OpenAI Codex
   notes: >-
-    Statement audit and hash countersign of all 9 Comparator targets completed against the frozen
-    v0.51 manuscript; pending independent cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent Google Gemini and OpenAI Codex sessions checked the statement against the paper
+    and verified the evidence. The library build and all 27 axiom reports passed. All seven
+    export checker runs passed, including Lean default and paranoid modes, lean4lean, con-leche,
+    con-ron, bundled NanoDa and standalone NanoDa 0.4.32. The two NanoDa runs use the same
+    implementation. Comparator accepted Siegel.primitive_similitude in standard, external NanoDa
+    0.4.32 and paranoid modes.
 alignment:
   namespace: Siegel
   statements:
   - source: >-
-      Proposition 2.2(1) and Lemma 3.2(1) (Cartan eigenspace signs and compact-factor stripping):
-      from A^3 = -A and positive definiteness of -(K*(1 + 2 A^2)), proves K.det != 0, involution
-      (1 + 2 A^2)^2 = 1, negative/positive definiteness on the 0 and -1 eigenspaces of A^2, and
-      vanishing of A on every A-invariant subspace where K is nonpositive.
-    lean: Siegel.cartan_stripping
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Siegel.Cartan and RegistrySolution.
-  - source: >-
-      Lemma 3.1(1), equation (3.2) (standard symplectic base point and Cartan involution): for
-      every genus g, J_0 = -(1/2) J is Hamiltonian with J_0^2 = -(1/4) I, cubic adjoint, Cartan
-      operator -X^T, and strictly positive trace pairing on nonzero Hamiltonian matrices.
-    lean: Siegel.symplectic_cartan
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Siegel.Cartan and RegistrySolution.
-  - source: >-
-      Lemma 3.1(1), equation (3.1), and Lemma 4.2(1) (integral rank-one spanning of sp_{2g}(Z)):
-      an integral matrix X is Hamiltonian iff it lies in the Z-span of all rank-one generators
-      v v^T J.
-    lean: Siegel.rank_one_lattice
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem for every genus g; proved in Siegel.Lattice and
-      RegistrySolution.
-  - source: >-
-      Lemma 4.2(1) (level-3 symplectic transvections): every integral rank-one generator X = v v^T J
-      is Hamiltonian with X^2 = 0, and T = I + 3 X is a unipotent integral symplectic transvection.
-    lean: Siegel.level_transvections
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem for every genus g; proved in Siegel.Normalizer and
-      RegistrySolution.
-  - source: >-
-      Lemma 3.1(2) (primitive positive integral similitude rigidity): a primitive integral positive
-      similitude whose adjoint preserves sp_{2g}(Z) has multiplier m = 1, is symplectic, and has
-      unit determinant.
+      Lemma 3.1(2), matrix argument. Let J have block rows (0,I) and (-I,0). For any genus g,
+      let A be an integral 2g by 2g matrix with no prime dividing every entry and A^T J A = m J
+      for a positive integer m. For each integral X satisfying X^T J + J X = 0, assume there
+      exists an integral Y such that A X (-J A^T J) = m Y. Then m = 1, A^T J A = J and det A is
+      a unit in Z.
     lean: Siegel.primitive_similitude
     module: RegistryChallenge
     status: proved
     note: >-
-      Unconditional pure-Mathlib theorem for every genus g; proved in Siegel.Rigidity and
-      RegistrySolution.
-  - source: >-
-      Lemma 3.1(2) (mod-3 symplectic adjoint kernel): for A in Sp_{2g}(F_3), conjugation fixes
-      every Hamiltonian matrix over F_3 iff A = I or A = -I.
-    lean: Siegel.level_three_kernel
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem for every genus g; proved in Siegel.Rigidity and
-      RegistrySolution.
-  - source: >-
-      Lemma 3.2(1),(3) (two-factor resultant projectors and kernel-lattice index): for an integral
-      matrix T with charpoly(T) = f * h and nonzero resultant R = Res(f, h), constructs scaled
-      integral projectors P, Q summing to R I and proves the sum of integral kernels has nonzero
-      index dividing |R|^n.
-    lean: Siegel.resultant_lattice
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Siegel.Splitting and RegistrySolution.
-  - source: >-
-      Lemma 3.2(3), equation (3.8) (multi-summand isotypic lattice index): for rational projectors
-      P_i summing to I with cleared integer denominators d_i > 0, the sum of integral intersections
-      with Im(P_i) has nonzero index dividing lcm(d_i)^n.
-    lean: Siegel.isotypic_lattice
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Siegel.Isotypic and RegistrySolution.
-  - source: >-
-      Lemma 4.3(4)(a)-(b) (Hodge-generic optimality and proper optimal cover): in a partial order
-      with strict-monotone dimension and closure operator C with C(v) = top, maximal closed special
-      loci are optimal of defect zero, and any atypical locus admits a proper optimal cover u < v
-      of no larger defect.
-    lean: Siegel.hodge_generic_optimality
-    module: RegistryChallenge
-    status: proved
-    note: >-
-      Unconditional pure-Mathlib theorem; proved in Siegel.Optimal and RegistrySolution.
+      The quantified equality is the integrality condition with the denominator cleared. The
+      result in Siegel.Rigidity is also supplied in RegistrySolution.

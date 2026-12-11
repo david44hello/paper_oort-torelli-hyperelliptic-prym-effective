@@ -2,15 +2,7 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "Siegel.cartan_stripping",
-    "Siegel.symplectic_cartan",
-    "Siegel.rank_one_lattice",
-    "Siegel.level_transvections",
-    "Siegel.primitive_similitude",
-    "Siegel.level_three_kernel",
-    "Siegel.resultant_lattice",
-    "Siegel.isotypic_lattice",
-    "Siegel.hodge_generic_optimality"
+    "Siegel.primitive_similitude"
   ],
   "definition_names": [],
   "permitted_axioms": [

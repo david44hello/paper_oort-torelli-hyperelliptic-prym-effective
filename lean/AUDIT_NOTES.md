@@ -1,31 +1,18 @@
-# Proof notes for the frozen v0.51 paper
+# Arithmetic scope of the v0.51 paper
 
-## Unconditional algebraic, arithmetic, and order-theoretic core
+Only `Siegel.primitive_similitude` is compared. It starts with a primitive
+integral matrix A, a positive integer m with AᵀJA = mJ, and the assumption
+that A X (−J Aᵀ J) is entrywise divisible by m for every integral Hamiltonian
+matrix X. The [guide](WHAT_TO_READ.md) explains how the rank-one tests force
+m = 1, and why det A is a unit.
 
-This release branch formalizes the unconditional symplectic-lattice, Cartan-stripping, level-3
-adjoint rigidity, resultant/isotypic lattice-index, and Hodge-generic optimality engines from the
-26-page `v0.51` paper:
+The paper obtains A by lifting an automorphism and deduces positivity from
+the domain it preserves. These steps lie outside the comparison. The separate
+modulo-three calculation is in the library. For the integral basis the proof
+indexes independent entries of the symmetric matrix −XJ, which changes the
+order and signs of the block basis used in the paper.
 
-- **Symplectic Lie lattice & Cartan involution (`Basic.lean`, `Lattice.lean`, `Basis.lean`, `Cartan.lean`):**
-  Proves for every genus `g` that rank-one Hamiltonian matrices `v vᵀ J` span `sp_{2g}(ℤ)` over `ℤ`,
-  constructs an integral symmetric-entry basis of rank `g(2g+1)` with basis bracket coefficients in
-  `[-2, 2]`, establishes `symplectic_cartan` at `J₀ = -(1/2) J`, and proves `cartan_stripping`
-  (vanishing of the adjoint on invariant compact subspaces).
-- **Level-3 transvections & rigidity (`Normalizer.lean`, `Rigidity.lean`):**
-  Proves square-zero integral symplectic transvections `I + 3 X`, negative-lift non-unipotency,
-  transvection integrality extension, primitive positive similitude rigidity (`m = 1`), and exact
-  mod-3 symplectic adjoint kernel `{±I}`.
-- **Resultant & isotypic lattice index (`Splitting.lean`, `Isotypic.lean`):**
-  Constructs complementary scaled integral projectors from a nonzero characteristic-polynomial
-  resultant and proves index divisibility by `|Res(f, h)|^n`, `lcm(d_i)^n`, and multi-factor
-  cross-resultant LCM powers.
-- **Hodge-generic optimality (`Optimal.lean`):**
-  Proves Lemma 4.3(4)(a)–(b) in an abstract dimension-strict inclusion poset with closure operator.
-
-## Scope boundary
-
-Global **Theorems 1.1–1.3** (which depend in the paper on **Theorem 2.1**), **Proposition 2.2**
-general reductivity/orbit classification, **Proposition 2.3** subgroup descent, Siegel-to-Shimura
-model identifications, geometric degree estimates and Hodge-genericity of the Torelli,
-hyperelliptic, and Prym loci, full automorphism-group classification, and Cramér endomorphism-order
-bounds sit outside this unconditional release branch.
+The [claim map](CLAIM_MAP.tsv) describes the other 26 results. The abstract
+optimality argument assumes a closure operator and a strictly increasing
+dimension function. It does not establish Hodge-genericity of any geometric
+locus. The global Theorems 1.1–1.3 remain outside Lean.

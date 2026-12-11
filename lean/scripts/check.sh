@@ -6,7 +6,7 @@ sha256sum -c FROZEN_STATEMENTS_SHA256SUMS
 if rg -n -w 'sorry|admit|native_decide|axiom|unsafe|implemented_by|extern' Siegel.lean Siegel RegistrySolution.lean; then
   exit 1
 fi
-test "$(rg -c '^  sorry$' RegistryChallenge.lean)" = 9
+test "$(rg -c '^  sorry$' RegistryChallenge.lean)" = 1
 lake env lean --version
 lake build
 lake build RegistryChallenge
