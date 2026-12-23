@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 17:02:43 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 0eef45525e7598463a62be572aacb3bac15cd7b19c856a3dd25ddc6fef262557
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 17:02:41 UTC (signed by DigiCert, serial 0xDFE021316289A1CA001E514959C9156E; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 17:02 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981332 at 2026-12-23 18:01:27 UTC (block hash 0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -23,8 +23,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 0eef45525e7598463a62be572aacb3bac15cd7b19c856a3dd25ddc6fef262557) at 2026-12-23 17:02:41 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): oort_torelli_hyperelliptic_prym_v2_frozen.pdf.tsr certifies oort_torelli_hyperelliptic_prym_v2_frozen.pdf (SHA-256 7dd5f8f0020c02371661e12d12eacf4bc7145a4efccbb16b4d4cdf80b1e1a787) at 2026-12-23 17:02:41 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 0eef45525e7598463a62be572aacb3bac15cd7b19c856a3dd25ddc6fef262557) — Pending Bitcoin confirmation — submitted 2026-12-23 17:02 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): oort_torelli_hyperelliptic_prym_v2_frozen.pdf.ots certifies oort_torelli_hyperelliptic_prym_v2_frozen.pdf (SHA-256 7dd5f8f0020c02371661e12d12eacf4bc7145a4efccbb16b4d4cdf80b1e1a787) — Pending Bitcoin confirmation — submitted 2026-12-23 17:02 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 0eef45525e7598463a62be572aacb3bac15cd7b19c856a3dd25ddc6fef262557) — Confirmed in Bitcoin block #981332 at 2026-12-23 18:01:27 UTC (block 0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0).
+- OpenTimestamps (.ots): oort_torelli_hyperelliptic_prym_v2_frozen.pdf.ots certifies oort_torelli_hyperelliptic_prym_v2_frozen.pdf (SHA-256 7dd5f8f0020c02371661e12d12eacf4bc7145a4efccbb16b4d4cdf80b1e1a787) — Confirmed in Bitcoin block #981332 at 2026-12-23 18:01:27 UTC (block 0000000000000000000002a5beb1e48824d5019623462edd12c3b82c582758c0).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
